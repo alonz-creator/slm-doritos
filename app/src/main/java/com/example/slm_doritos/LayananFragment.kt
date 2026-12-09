@@ -5,6 +5,10 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.example.slm_doritos.data.api.SupabaseApiClient
+import com.example.slm_doritos.data.model.BookingModel
+import kotlinx.coroutines.launch
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -44,6 +48,12 @@ class LayananFragment : Fragment() {
         // Tombol Buka Tab Info & Produk (InfoProdukActivity)
         binding.btnOpenTenth.setOnClickListener {
             val intent = android.content.Intent(requireContext(), InfoProdukActivity::class.java)
+            startActivity(intent)
+        }
+
+        // Tombol Buka Kamera & QR Scanner Alonz (KameraAlonzActivity)
+        binding.btnOpenKamera.setOnClickListener {
+            val intent = android.content.Intent(requireContext(), KameraAlonzActivity::class.java)
             startActivity(intent)
         }
 
@@ -89,7 +99,23 @@ class LayananFragment : Fragment() {
                     .setMessage("Simpan booking slot $selectedService untuk $email?")
                     .setPositiveButton("Ya, Simpan") { dialog, _ ->
                         dialog.dismiss()
-                        Toast.makeText(requireContext(), "Booking $selectedService Berhasil Disimpan!", Toast.LENGTH_LONG).show()
+                        val customNotes = binding.etCustomDrawable.text.toString()
+
+                        // Pertemuan 12: Simpan booking ke tabel bookings Supabase (POST)
+                        lifecycleScope.launch {
+                            try {
+                                val newBooking = BookingModel(
+                                    user_email = email,
+                                    service_name = selectedService,
+                                    notes = customNotes,
+                                    status = "To Do"
+                                )
+                                SupabaseApiClient.apiService.createBooking(booking = newBooking)
+                                Toast.makeText(requireContext(), "Booking $selectedService Berhasil Disimpan ke Supabase!", Toast.LENGTH_LONG).show()
+                            } catch (e: Exception) {
+                                Toast.makeText(requireContext(), "Gagal simpan Supabase: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+                            }
+                        }
                     }
                     .setNegativeButton("Batal") { dialog, _ ->
                         dialog.dismiss()

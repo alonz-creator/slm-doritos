@@ -36,6 +36,10 @@ class MainActivity : AppCompatActivity() {
                     replaceFragment(RiwayatFragment())
                     true
                 }
+                R.id.menu_note -> {
+                    replaceFragment(NoteFragment())
+                    true
+                }
                 R.id.menu_profil -> {
                     replaceFragment(ProfilFragment())
                     true

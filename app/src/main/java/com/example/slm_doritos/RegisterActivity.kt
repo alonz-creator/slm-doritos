@@ -4,8 +4,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.slm_doritos.data.api.SupabaseApiClient
+import com.example.slm_doritos.data.model.UserModel
 import com.example.slm_doritos.databinding.ActivityRegisterBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 import com.google.android.material.snackbar.Snackbar
 
 class RegisterActivity : AppCompatActivity() {
@@ -51,6 +55,17 @@ class RegisterActivity : AppCompatActivity() {
             editor.putString("registered_password", password)
             editor.putBoolean("isVerified", false)
             editor.apply()
+
+            // Pertemuan 12: Simpan data pendaftaran ke tabel users Supabase via REST API (POST)
+            lifecycleScope.launch {
+                try {
+                    val newUser = UserModel(username = username, email = email, password = password)
+                    SupabaseApiClient.apiService.registerUser(user = newUser)
+                    Log.e("Supabase Register", "User $username berhasil tersimpan di tabel users Supabase")
+                } catch (e: Exception) {
+                    Log.e("Supabase Register", "Gagal menyimpan ke Supabase: ${e.localizedMessage}")
+                }
+            }
 
             Log.e("Register", "Registrasi berhasil untuk $username")
 
