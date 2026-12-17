@@ -16,162 +16,181 @@
         app:title="Profil Pengguna"
         app:titleTextColor="@android:color/white" />
 
-    <!-- Container Avatar Foto Profil dengan Tombol Edit Kamera -->
-    <FrameLayout
-        android:id="@+id/containerAvatar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar">
-
-        <ImageView
-            android:id="@+id/imgAvatar"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:contentDescription="Foto Profil"
-            android:src="@drawable/ic_profil" />
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/btnEditAvatar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:contentDescription="Ubah Foto Profil"
-            android:src="@drawable/ic_edit"
-            app:backgroundTint="@color/gold_primary"
-            app:fabCustomSize="32dp"
-            app:tint="@color/bg_dark" />
-
-    </FrameLayout>
-
-    <TextView
-        android:id="@+id/tvUsername"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Pengguna"
-        android:textColor="@color/text_white"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/containerAvatar" />
-
-    <TextView
-        android:id="@+id/tvRole"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Member Alonz Barbershop"
-        android:textColor="@color/text_muted"
-        android:textSize="14sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvUsername" />
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardOptions"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="32dp"
-        app:cardBackgroundColor="@color/card_dark"
-        app:cardCornerRadius="12dp"
-        app:layout_constraintTop_toBottomOf="@+id/tvRole">
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="40dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="16dp">
 
-            <Button
-                android:id="@+id/btnInfoVip"
-                android:layout_width="match_parent"
+            <!-- Container Avatar Foto Profil dengan Tombol Edit Kamera -->
+            <FrameLayout
+                android:id="@+id/containerAvatar"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:backgroundTint="@color/gold_primary"
-                android:text="Info VIP &amp; Syarat Booking"
-                android:textColor="@color/bg_dark"
-                android:textStyle="bold"
-                app:icon="@drawable/ic_info"
-                app:iconGravity="textStart"
-                app:iconTint="@color/bg_dark" />
+                android:layout_marginTop="16dp">
 
-            <Button
-                android:id="@+id/btnKamera"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:backgroundTint="@color/gold_primary"
-                android:text="Metode Pembayaran"
-                android:textColor="@color/bg_dark"
-                android:textStyle="bold"
-                app:icon="@drawable/ic_search"
-                app:iconGravity="textStart"
-                app:iconTint="@color/bg_dark" />
+                <ImageView
+                    android:id="@+id/imgAvatar"
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:contentDescription="Foto Profil"
+                    android:src="@drawable/ic_profil" />
 
-            <Button
-                android:id="@+id/btnNoteRoom"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:backgroundTint="@color/gold_primary"
-                android:text="Report Catatan"
-                android:textColor="@color/bg_dark"
-                android:textStyle="bold"
-                app:icon="@drawable/ic_edit"
-                app:iconGravity="textStart"
-                app:iconTint="@color/bg_dark" />
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/btnEditAvatar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:contentDescription="Ubah Foto Profil"
+                    android:src="@drawable/ic_edit"
+                    app:backgroundTint="@color/gold_primary"
+                    app:fabCustomSize="32dp"
+                    app:tint="@color/bg_dark" />
 
-            <Button
-                android:id="@+id/btnWebsite"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:backgroundTint="@color/gold_primary"
-                android:text="Buka Web Barbershop"
-                android:textColor="@color/bg_dark"
-                android:textStyle="bold"
-                app:icon="@drawable/ic_web"
-                app:iconGravity="textStart"
-                app:iconTint="@color/bg_dark" />
+            </FrameLayout>
 
-            <Button
-                android:id="@+id/btnDevProfile"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:backgroundTint="@color/gold_primary"
-                android:text="@string/tentang_developer"
-                android:textColor="@color/bg_dark"
-                android:textStyle="bold" />
-
-            <!-- peletakan tombol toggle switch -->
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/switchDarkMode"
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvUsername"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@color/card_dark"
-                android:padding="16dp"
-                android:text="Dark Mode"
+                android:text="Pengguna"
                 android:textColor="@color/text_white"
-                android:textSize="16sp" />
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-            <Button
+            <TextView
+                android:id="@+id/tvRole"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Member Alonz Barbershop"
+                android:textColor="@color/text_muted"
+                android:textSize="14sp" />
+
+            <!-- Kartu Opsi Pilihan Fitur -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardOptions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:cardBackgroundColor="@color/card_dark"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <Button
+                        android:id="@+id/btnInfoVip"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:backgroundTint="@color/gold_primary"
+                        android:text="Info VIP &amp; Syarat Booking"
+                        android:textColor="@color/bg_dark"
+                        android:textStyle="bold"
+                        app:icon="@drawable/ic_info"
+                        app:iconGravity="textStart"
+                        app:iconTint="@color/bg_dark" />
+
+                    <Button
+                        android:id="@+id/btnKamera"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:backgroundTint="@color/gold_primary"
+                        android:text="Metode Pembayaran"
+                        android:textColor="@color/bg_dark"
+                        android:textStyle="bold"
+                        app:icon="@drawable/ic_search"
+                        app:iconGravity="textStart"
+                        app:iconTint="@color/bg_dark" />
+
+                    <Button
+                        android:id="@+id/btnNoteRoom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:backgroundTint="@color/gold_primary"
+                        android:text="Report Catatan"
+                        android:textColor="@color/bg_dark"
+                        android:textStyle="bold"
+                        app:icon="@drawable/ic_edit"
+                        app:iconGravity="textStart"
+                        app:iconTint="@color/bg_dark" />
+
+                    <Button
+                        android:id="@+id/btnWebsite"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:backgroundTint="@color/gold_primary"
+                        android:text="Buka Web Barbershop"
+                        android:textColor="@color/bg_dark"
+                        android:textStyle="bold"
+                        app:icon="@drawable/ic_web"
+                        app:iconGravity="textStart"
+                        app:iconTint="@color/bg_dark" />
+
+                    <Button
+                        android:id="@+id/btnDevProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:backgroundTint="@color/gold_primary"
+                        android:text="@string/tentang_developer"
+                        android:textColor="@color/bg_dark"
+                        android:textStyle="bold" />
+
+                    <!-- Toggle Switch Dark Mode -->
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchDarkMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@color/card_dark"
+                        android:padding="16dp"
+                        android:text="Dark Mode"
+                        android:textColor="@color/text_white"
+                        android:textSize="16sp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Tombol Logout Merah Pinned terpisah di LUAR Kartu -->
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="24dp"
                 android:backgroundTint="#8B0000"
+                android:paddingVertical="12dp"
                 android:text="@string/logout"
                 android:textColor="@color/text_white"
-                android:textStyle="bold" />
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:cornerRadius="14dp" />
 
         </LinearLayout>
 
-    </com.google.android.material.card.MaterialCardView>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
