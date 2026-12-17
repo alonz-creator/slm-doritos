@@ -16,11 +16,6 @@
         android:title="@string/menu_riwayat" />
 
     <item
-        android:id="@+id/menu_note"
-        android:icon="@drawable/ic_edit"
-        android:title="Note" />
-
-    <item
         android:id="@+id/menu_profil"
         android:icon="@drawable/ic_profil"
         android:title="@string/menu_profil" />

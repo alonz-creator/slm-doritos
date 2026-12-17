@@ -21,7 +21,7 @@
 
         <!-- Splash Screen Activity (Launcher Activity) -->
         <activity
-            android:name=".SplashActivity"
+            android:name=".auth.SplashActivity"
             android:exported="true"
             android:theme="@style/Theme.SLM_Doritos">
             <intent-filter>
@@ -32,42 +32,42 @@
 
         <!-- Login Activity -->
         <activity
-            android:name=".LoginActivity"
+            android:name=".auth.LoginActivity"
             android:exported="false" />
 
         <!-- Register Activity -->
         <activity
-            android:name=".RegisterActivity"
+            android:name=".auth.RegisterActivity"
             android:exported="false" />
 
         <!-- Verification Activity -->
         <activity
-            android:name=".VerificationActivity"
+            android:name=".auth.VerificationActivity"
             android:exported="false" />
 
         <!-- Main Activity (Bottom Navigation Host) -->
         <activity
-            android:name=".MainActivity"
+            android:name=".main.MainActivity"
             android:exported="false" />
 
         <!-- Web View Activity -->
         <activity
-            android:name=".WebViewActivity"
+            android:name=".info.WebViewActivity"
             android:exported="false" />
 
         <!-- Developer Profile Activity -->
         <activity
-            android:name=".ProfilDevActivity"
+            android:name=".info.ProfilDevActivity"
             android:exported="false" />
 
         <!-- Info & Produk Activity (TabLayout & ViewPager2) -->
         <activity
-            android:name=".InfoProdukActivity"
+            android:name=".product.InfoProdukActivity"
             android:exported="false" />
 
         <!-- Panduan Activity (Onboard Screen ViewPager2) -->
         <activity
-            android:name=".PanduanActivity"
+            android:name=".onboarding.PanduanActivity"
             android:exported="false" />
 
         <!-- FileProvider Pertemuan 14 (Camera Capture) -->
@@ -83,12 +83,22 @@
 
         <!-- Kamera & QR Alonz Activity (Pertemuan 14) -->
         <activity
-            android:name=".KameraAlonzActivity"
+            android:name=".camera.KameraAlonzActivity"
+            android:exported="false" />
+
+        <!-- Edit Foto Profil Activity (Pertemuan 14) -->
+        <activity
+            android:name=".camera.EditFotoProfilActivity"
+            android:exported="false" />
+
+        <!-- Note Activity (Room Database List) -->
+        <activity
+            android:name=".note.NoteActivity"
             android:exported="false" />
 
         <!-- Note Form Activity (Room Database Input) -->
         <activity
-            android:name=".NoteFormActivity"
+            android:name=".note.NoteFormActivity"
             android:exported="false" />
 
     </application>

@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/bg_dark">
 
+    <!-- Toolbar Atas -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -17,117 +18,20 @@
         app:title="Layanan &amp; Booking"
         app:titleTextColor="@color/gold_primary" />
 
+    <!-- Konten Scrollable Tengah (Email, Catatan, Filter & 10 Model Gaya Rambut) -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:padding="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@+id/bottomActionContainer"
         app:layout_constraintTop_toBottomOf="@+id/toolbar">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <!-- Card Katalog Produk & Tab Alonz (Pertemuan 11 Feature) -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/card_dark"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Info &amp; Produk"
-                            android:textColor="@color/text_white"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="TabLayout, ViewPager2 &amp; RecyclerView Produk"
-                            android:textColor="@color/text_muted"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <Button
-                        android:id="@+id/btnOpenTenth"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:backgroundTint="@color/gold_primary"
-                        android:text="Buka Tab"
-                        android:textColor="@color/bg_dark"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Card Kamera & QR Scanner Alonz (Pertemuan 14 Feature) -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/card_dark"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Kamera &amp; QR Scanner"
-                            android:textColor="@color/text_white"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Ambil Foto, Generate QR &amp; Scan ML Kit"
-                            android:textColor="@color/text_muted"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <Button
-                        android:id="@+id/btnOpenKamera"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:backgroundTint="@color/gold_primary"
-                        android:text="Buka Kamera"
-                        android:textColor="@color/bg_dark"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <!-- 1. TextInputLayout Member Email -->
             <com.google.android.material.textfield.TextInputLayout
@@ -150,7 +54,29 @@
                     android:textColor="@color/text_white" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- 2. ChipGroup Filter -->
+            <!-- 2. Catatan Khusus Pelanggan (Letak di bawah Email) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Catatan Khusus Pelanggan:"
+                android:textColor="@color/gold_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etCustomDrawable"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/edit_text_background"
+                android:hint="Ketik permintaan gaya rambut/kapster..."
+                android:paddingHorizontal="12dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_muted"
+                android:textSize="13sp" />
+
+            <!-- 3. ChipGroup Filter -->
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupFilter"
                 android:layout_width="wrap_content"
@@ -189,196 +115,66 @@
 
             </com.google.android.material.chip.ChipGroup>
 
-            <!-- 3. Katalog Harga Layanan dalam bentuk Grid -->
+            <!-- 4. Katalog Model Gaya Rambut & Harga (RecyclerView Grid 2 Kolom) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Katalog Harga Layanan (Pilih Grid):"
+                android:layout_marginBottom="8dp"
+                android:text="Model Gaya Rambut &amp; Layanan (Pilih Model):"
                 android:textColor="@color/gold_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <androidx.gridlayout.widget.GridLayout
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvHaircutModels"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                app:columnCount="2"
-                app:useDefaultMargins="true">
-
-                <!-- Price Card 1: Gentleman Haircut -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardHaircut"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="@color/card_dark"
-                    app:cardCornerRadius="12dp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal"
-                    app:strokeColor="@color/gold_primary"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:id="@+id/tvHaircutTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Gentleman Haircut"
-                            android:textColor="@color/text_white"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvHaircutPrice"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Rp 50.000"
-                            android:textColor="@color/gold_primary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Price Card 2: Beard Trim & Shape -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardBeard"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="@color/card_dark"
-                    app:cardCornerRadius="12dp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal"
-                    app:strokeColor="@color/card_stroke"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:id="@+id/tvBeardTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Beard Trim"
-                            android:textColor="@color/text_white"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvBeardPrice"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Rp 30.000"
-                            android:textColor="@color/gold_primary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Price Card 3: Hair Styling & Wash -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardStyling"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="@color/card_dark"
-                    app:cardCornerRadius="12dp"
-                    app:layout_columnWeight="1"
-                    app:layout_gravity="fill_horizontal"
-                    app:strokeColor="@color/card_stroke"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:id="@+id/tvStylingTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Styling &amp; Wash"
-                            android:textColor="@color/text_white"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvStylingPrice"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Rp 25.000"
-                            android:textColor="@color/gold_primary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-            </androidx.gridlayout.widget.GridLayout>
-
-            <!-- 4. Background dengan Drawable (Custom EditText) -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Catatan Khusus Pelanggan:"
-                android:textColor="@color/gold_primary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/etCustomDrawable"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/edit_text_background"
-                android:hint="Ketik permintaan gaya rambut/kapster..."
-                android:textColor="@color/text_white"
-                android:textColorHint="@color/text_muted" />
-
-            <!-- 5. Tombol Simpan Booking -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSimpanBooking"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:backgroundTint="@color/gold_primary"
-                android:text="Simpan Booking"
-                android:textColor="@color/bg_dark"
-                android:textStyle="bold"
-                app:icon="@drawable/ic_login"
-                app:iconGravity="textStart"
-                app:iconTint="@color/bg_dark" />
+                android:nestedScrollingEnabled="false" />
 
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Floating Action Button Pesan Masuk (Pojok Kanan Bawah) -->
+    <!-- Kontainer Pinned di Bawah (HANYA Tombol Simpan Booking Fixed) -->
+    <LinearLayout
+        android:id="@+id/bottomActionContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/card_dark"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- 5. Tombol Simpan Booking Pinned Bottom -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSimpanBooking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/gold_primary"
+            android:text="Simpan Booking"
+            android:textColor="@color/bg_dark"
+            android:textStyle="bold"
+            app:icon="@drawable/ic_login"
+            app:iconGravity="textStart"
+            app:iconTint="@color/bg_dark" />
+
+    </LinearLayout>
+
+    <!-- Floating Action Button Pesan Masuk (Pojok Kanan Bawah di Atas Container) -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabMessages"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="20dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
         android:contentDescription="Pesan Masuk"
         android:src="@drawable/ic_message"
         app:backgroundTint="@color/gold_primary"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/bottomActionContainer"
         app:layout_constraintEnd_toEndOf="parent"
         app:tint="@color/bg_dark" />
 

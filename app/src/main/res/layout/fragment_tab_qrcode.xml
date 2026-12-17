@@ -8,21 +8,32 @@
     android:orientation="vertical"
     android:padding="24dp">
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Pembayaran QRIS Alonz Barbershop"
+        android:textColor="@color/gold_primary"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
     <com.google.android.material.textfield.TextInputLayout
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Ketik Kode Member / Voucher Alonz"
+        android:hint="Nominal Pembayaran"
         android:textColorHint="@color/text_muted"
         app:boxStrokeColor="@color/gold_primary"
-        app:hintTextColor="@color/gold_primary">
+        app:hintTextColor="@color/gold_primary"
+        app:prefixText="Rp "
+        app:prefixTextColor="@color/gold_primary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edtQrInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="text"
-            android:text="ALONZ-VIP-2026"
+            android:inputType="number"
+            android:text="50.000"
             android:textColor="@color/text_white" />
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -32,7 +43,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:backgroundTint="@color/gold_primary"
-        android:text="Generate QR Code"
+        android:text="Generate QRIS Pembayaran"
         android:textColor="@color/bg_dark"
         android:textStyle="bold" />
 
@@ -40,9 +51,9 @@
         android:id="@+id/ivQrCode"
         android:layout_width="250dp"
         android:layout_height="250dp"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="20dp"
         android:background="@color/card_dark"
-        android:contentDescription="Hasil QR Code"
+        android:contentDescription="Hasil QRIS Pembayaran"
         android:padding="12dp"
         android:scaleType="centerCrop" />
 

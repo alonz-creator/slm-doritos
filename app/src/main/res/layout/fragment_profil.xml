@@ -16,16 +16,35 @@
         app:title="Profil Pengguna"
         app:titleTextColor="@android:color/white" />
 
-    <ImageView
-        android:id="@+id/imgAvatar"
-        android:layout_width="96dp"
-        android:layout_height="96dp"
-        android:layout_marginTop="32dp"
-        android:src="@drawable/ic_profil"
+    <!-- Container Avatar Foto Profil dengan Tombol Edit Kamera -->
+    <FrameLayout
+        android:id="@+id/containerAvatar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar"
-        app:tint="@color/gold_primary" />
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
+
+        <ImageView
+            android:id="@+id/imgAvatar"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:contentDescription="Foto Profil"
+            android:src="@drawable/ic_profil" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btnEditAvatar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:contentDescription="Ubah Foto Profil"
+            android:src="@drawable/ic_edit"
+            app:backgroundTint="@color/gold_primary"
+            app:fabCustomSize="32dp"
+            app:tint="@color/bg_dark" />
+
+    </FrameLayout>
 
     <TextView
         android:id="@+id/tvUsername"
@@ -38,7 +57,7 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imgAvatar" />
+        app:layout_constraintTop_toBottomOf="@+id/containerAvatar" />
 
     <TextView
         android:id="@+id/tvRole"
@@ -67,6 +86,58 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp">
+
+            <Button
+                android:id="@+id/btnInfoVip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="@color/gold_primary"
+                android:text="Info VIP &amp; Syarat Booking"
+                android:textColor="@color/bg_dark"
+                android:textStyle="bold"
+                app:icon="@drawable/ic_info"
+                app:iconGravity="textStart"
+                app:iconTint="@color/bg_dark" />
+
+            <Button
+                android:id="@+id/btnKamera"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="@color/gold_primary"
+                android:text="Metode Pembayaran"
+                android:textColor="@color/bg_dark"
+                android:textStyle="bold"
+                app:icon="@drawable/ic_search"
+                app:iconGravity="textStart"
+                app:iconTint="@color/bg_dark" />
+
+            <Button
+                android:id="@+id/btnNoteRoom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="@color/gold_primary"
+                android:text="Report Catatan"
+                android:textColor="@color/bg_dark"
+                android:textStyle="bold"
+                app:icon="@drawable/ic_edit"
+                app:iconGravity="textStart"
+                app:iconTint="@color/bg_dark" />
+
+            <Button
+                android:id="@+id/btnWebsite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="@color/gold_primary"
+                android:text="Buka Web Barbershop"
+                android:textColor="@color/bg_dark"
+                android:textStyle="bold"
+                app:icon="@drawable/ic_web"
+                app:iconGravity="textStart"
+                app:iconTint="@color/bg_dark" />
 
             <Button
                 android:id="@+id/btnDevProfile"
